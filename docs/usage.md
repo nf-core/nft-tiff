@@ -9,9 +9,9 @@ def tiff      = path('image.tiff').tiff
 def reference = path('reference.tiff').tiff
 
 assert tiff.meta == reference.meta
-```  
+```
 
-This will check every metadata field in every directory of the TIFF files for equality. 
+This will check every metadata field in every directory of the TIFF files for equality.
 
 ## Compare dimensions
 
@@ -58,6 +58,7 @@ assert fields[0].contains('Compression')
 Note that `meta.getFieldNames()` returns a list, where each element corresponds to the directory at the same position.
 
 ## Check individual metadata fields
+
 Individual (lists of) metadata fields in each directory of a TIFF file can be compared using the `meta.getFields()` function:
 
 ```groovy
@@ -69,15 +70,17 @@ def referenceFields = reference.meta.getFields(['ImageWidth', 'PlanarConfigurati
 
 assert fields == referenceFields
 ```
-Note that `meta.getFields()` returns a `List` of `Map`s. 
-Each index in the list corresponds to a directory in the TIFF file. 
+
+Note that `meta.getFields()` returns a `List` of `Map`s.
+Each index in the list corresponds to a directory in the TIFF file.
 The maps assign the field name to the corresponding value.
 
 The function `meta.getFields()` also accepts a single field as a `String` and may be called without any parameters to compare every metadata field.
 
 # Bitmaps
 
-## Full bitmap comparison 
+## Full bitmap comparison
+
 Bitmaps can be directly compared using:
 
 ```groovy
@@ -88,6 +91,7 @@ assert tiff.bitmaps == reference.bitmaps
 ```
 
 ## Bitmap comparison with tolerance
+
 A comparison of bitmaps, where a certain percentage of entries must be equal, can be performed using the `bitmaps.matchesWithTolerance()` function:
 
 ```groovy

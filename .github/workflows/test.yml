@@ -14,7 +14,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
-      matrix: 
+      matrix:
         JAVA_VERSION: ["11", "17", "21"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -33,7 +33,7 @@ jobs:
         uses: nf-core/setup-nf-test@v1
         with:
           version: 0.9.5
-      
+
       - name: Build plugin
         run: ./build.sh
 
