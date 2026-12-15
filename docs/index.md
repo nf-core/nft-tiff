@@ -57,5 +57,3 @@ nf-test test --plugins full/path/to/the/plugin/jar
 !!! note
 
     The plugin jar will always be located in the `target/` directory in the root of the plugin repository
-
-
